@@ -1,4 +1,4 @@
-This wiki is a little cosy place for scala-offheap documentation. 
+This wiki is a little cosy place for the project's documentation. 
 
 If you're new to the library you should really start with intoduction before you dive into details explored on the other pages. It explains core concepts introduced in `offheap` package and contains information that every user needs to know.
 
