@@ -1,5 +1,5 @@
 
-## Introduction
+## Getting started
 
 ## Setup
 
@@ -13,9 +13,12 @@ libraryDependencies += "sh.den" % "scala-offheap_2.11" % "0.1-SNAPSHOT"
 addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0-M5" cross CrossVersion.full)
 ```
 
-This includes scala-offheap latest snapshot release and current (as of this writing)
+This includes scala-offheap's latest snapshot release and current (as of this writing)
 release of macro paradise. Macro paradise is only necessary to expand `@data` and `@enum`
 annotations and can be ommited if those features are not used.
+
+Example sbt project with simple setup is
+[available on github](https://github.com/densh/scala-offheap-example).
 
 ## Supported environments
 
@@ -25,6 +28,9 @@ architectures and might not work properly due to the fact that it uses internal 
 such as `sun.misc.Unsafe` that are not well specified and might behave differently on
 those software/hardware configurations (or be absent at all.)
 
+If you've managed to successfully use the library on other JVM and/or hardware configurations
+let us now so that we can mention it here.
+
 ## Offheap classes
 
 ### @data classes
@@ -32,8 +38,6 @@ those software/hardware configurations (or be absent at all.)
 ### @enum classes
 
 ### @embed fields
-
-### Limitations
 
 ## Offheap arrays
 
