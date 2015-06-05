@@ -1,6 +1,30 @@
 
 ## Introduction
 
+## Setup
+
+To use scala-offheap one has to add following lines to their sbt build:
+
+```scala
+resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+
+libraryDependencies += "sh.den" % "scala-offheap_2.11" % "0.1-SNAPSHOT"
+
+addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0-M5" cross CrossVersion.full)
+```
+
+This includes scala-offheap latest snapshot release and current (as of this writing)
+release of macro paradise. Macro paradise is only necessary to expand `@data` and `@enum`
+annotations and can be ommited if those features are not used.
+
+## Supported environments
+
+At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel x86 and
+Intel x86-x64 hardware. The library hasn't been tested on other JVMs and hardware
+architectures and might not work properly due to the fact that it uses internal APIs
+such as `sun.misc.Unsafe` that are not well specified and might behave differently on
+those software/hardware configurations (or be absent at all.)
+
 ## Offheap classes
 
 ### @data classes
