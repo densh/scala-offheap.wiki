@@ -44,10 +44,10 @@ Off-heap classes are core abstraction that lets one define custom data structure
 be allocated in off-heap memory. Unlike regular classes they are completely opaque
 to JVM's garbage collector (which sees them just as values of `Long` primitive type.)
 
-To allocate an off-heap class one has to provide an (potentially implicit) instance of
-`Allocator` type that defines memory management strategy for current allocation. Allocators
-are going to be covered in detail in [the next section](#allocators) and for now we just
-assume that there is one available in the scope. E.g.:
+To allocate anything off-heap one has to provide an (potentially implicit) instance of
+`Allocator` type that defines memory management strategy for current allocation.
+Allocators are going to be covered in detail in [the next section](#allocators)
+and for now we just assume that there is one available in the scope. E.g.:
 
 ```scala
 scala> implicit val alloc: Allocator = malloc
@@ -285,3 +285,16 @@ never share mutable off-heap allocations between multiple threads.
 ## Performance
 
 ## Future work
+
+Our main priority for future released of scala-offheap is to provide stronger
+static guarantees in the following areas:
+
+1. Annotate all of the unsafe parts of the api and make them useable only special
+   explicitly delimited unsafe blocks. Undefined behaviour situations should only
+   be possible inside those unsafe blocks.
+
+1. Provide region checker that statically ensures that there is no
+   use-after-free situations in your code. This will effectively provide temporal
+   memory safety through static checks rather than dynamic ones we have now.
+
+Apart from that we have a number of prospective [feature suggestions](https://github.com/densh/scala-offheap/labels/Feature) listed in our issue tracker.
