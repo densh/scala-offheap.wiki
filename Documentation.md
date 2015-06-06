@@ -14,8 +14,8 @@ addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0-M5" cross CrossVersion
 ```
 
 This includes scala-offheap's latest snapshot release and current (as of this writing)
-release of macro paradise. Macro paradise is only necessary to expand `@data` and `@enum`
-annotations and can be ommited if those features are not used.
+release of macro paradise. Macro paradise is only necessary to expand `@data` and
+`@enum` annotations and can be omitted if those features are not used.
 
 Example sbt project with simple setup is
 [available on github](https://github.com/densh/scala-offheap-example).
@@ -32,7 +32,7 @@ scala> import offheap._
 
 At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel
 x86-x64 hardware and recent Linux, Mac OS and Windows operating systems. The library
-hasn't been tested on other sofware/hardware configurations and might not work
+hasn't been tested on other software/hardware configurations and might not work
 properly due to the fact that it uses internal APIs such as `sun.misc.Unsafe`
 that are not well specified and might behave differently or be absent at all.
 
@@ -42,11 +42,12 @@ If you've managed to successfully use the library on other environments let us n
 
 Off-heap classes are core abstraction that lets one define custom data structures to
 be allocated in off-heap memory. Unlike regular classes they are completely opaque
-to JVM's garbage collector (which sees them just as values of `Long` primitive type.)
+to JVM's garbage collector (which sees them just as values of `Long` primitive type)
+and incur no typical GC overhead that regular classes do.
 
-To allocate anything off-heap one has to provide an (potentially implicit) instance of
+To allocate anything off-heap one has to provide an instance of
 `Allocator` type that defines memory management strategy for current allocation.
-Allocators are going to be covered in detail in [the next section](#allocators)
+Allocators are going to be covered in detail in [the corresponding section](#allocators)
 and for now we just assume that there is one available in the scope. E.g.:
 
 ```scala
@@ -63,7 +64,7 @@ classes) and `@enum` classes (that correspond to sealed abstract classes.)
 
 ## Off-heap arrays
 
-### Regular (reference) arrays
+### Reference arrays
 
 ### Embed arrays
 
@@ -80,8 +81,8 @@ trait Allocator {
 ```
 
 This trait defines low-level details of how memory allocations are performed. Whenever
-an off-heap class or array is allocated it's going to claim memory using `allocate` method
-on the allocator it has been given.
+an off-heap class or array is allocated it's going to claim memory using `allocate`
+method on the allocator it has been given.
 
 De-allocation strategy depends on the allocator that is being used.
 Managed allocators like regions might automatically perform resource clean up whenever
@@ -110,9 +111,9 @@ scala> alloc.free(arr.addr)
 ```
 
 All unmanaged allocators require one to explicitly call `free`. If it's not called the
-applications is going to leak memory. It's highly recommended to only use such allocators
-for data that has to be permanently available throughout application lifetime. Regions
-provide much safer interface for temporary allocations.
+applications is going to leak memory. It's highly recommended to only use such
+allocators for data that has to be permanently available throughout application
+lifetime. Regions provide much safer interface for temporary allocations.
 
 ### Region allocators
 
@@ -137,14 +138,14 @@ scala> Region { implicit r =>
 ```
 
 Here we allocate an array of three elements in region `r`. As long as execution stays
-within region block the array will stay in memory and will be available. Once the execution
-leaves the block all of the allocations performed in region are going to be cleaned up
-at once.
+within region block the array will stay in memory and will be available. Once the
+execution leaves the block all of the allocations performed in region are going
+to be cleaned up at once.
 
 Unlike unmanaged allocators regions do not require one to micro-manage allocations on
 allocation-by-allocation basis. Moreover standard scoped syntax ensures that resources
-are going to be eventually cleaned up. Apart from minimized syntactical and mental overhead
-regions can also significantly improve allocation performance over regular
+are going to be eventually cleaned up. Apart from minimized syntactical and mental
+overhead regions can also significantly improve allocation performance over regular
 unmanaged allocators (see [performance section](#performance) for details.)
 
 General concept of region does is not tied to the specific memory management strategy.
@@ -153,8 +154,8 @@ At the moment we provide two memory management strategies:
 [memory-pool-based](#memory-pool-based-regions) and
 [direct](#direct-regions) regions.
 
-Apart from scoped syntax one can also call `Region.open` and `close` manually to integrate
-them into situations with undetermined lifetimes:
+Apart from scoped syntax one can also call `Region.open` and `close` manually to
+integrate them into situations with undetermined lifetimes:
 
 ```scala
 scala> implicit val props = Region.Props()
@@ -222,7 +223,8 @@ This scheme lacks limitations present in memory-pooled regions but you get signi
 slower performance (see [performance](#performance)) in situations when lots of small
 allocations are to be performed.
 
-To instantiate a direct region one can use `direct` method on `Region.Props`:
+To instantiate a direct region one needs to provide props that are instantiated through
+`direct` method on `Region.Props`:
 
 ```
 scala> val default = Region.Props.direct()
@@ -246,7 +248,7 @@ There are two common classes of memory safety:
 2. **Temporal memory safety** that ensures that it's impossible to dereference memory
    that has already been freed.
 
-scala-offheap's typed offheap classes and bounds-checked arrays provide the first
+scala-offheap's typed off-heap classes and bounds-checked arrays provide the first
 guarantee as long as you stay in typed world and don't use lower level parts of
 the api: `malloc`, `addr/fromAddr`, `Memory`, `asInstanceOf` etc.
 
@@ -266,8 +268,7 @@ development and debugging and is not recommended for production use.
 ### Null safety
 
 scala-offheap does provide basic dynamic checks that ensure that null pointers
-are never dereferenced. When they are a standard `NullPointerException` is
-thrown instead.
+are never dereferenced and appropriate `NullPointerException` is thrown.
 
 It's possible to disable this checks by passing `-Doffheap.unchecked.null` flag to
 the JVM that runs your application for minor (often insignificant) performance gain.
@@ -297,4 +298,6 @@ static guarantees in the following areas:
    use-after-free situations in your code. This will effectively provide temporal
    memory safety through static checks rather than dynamic ones we have now.
 
-Apart from that we have a number of prospective [feature suggestions](https://github.com/densh/scala-offheap/labels/Feature) listed in our issue tracker.
+Apart from that we have a number of other prospective
+[feature suggestions](https://github.com/densh/scala-offheap/labels/Feature)
+listed in our issue tracker.
