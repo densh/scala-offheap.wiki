@@ -31,14 +31,12 @@ scala> import offheap._
 ### Supported environments
 
 At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel
-x86-x64 hardware and Linux, Mac and Windows operating systems. The library hasn't been
-tested on other sofware/hardware configurations and might not work properly due
-to the fact that it uses internal APIs such as `sun.misc.Unsafe` that are not well
-specified and might behave differently on those software/hardware configurations
-(or be absent at all.)
+x86-x64 hardware and recent Linux, Mac OS and Windows operating systems. The library
+hasn't been tested on other sofware/hardware configurations and might not work
+properly due to the fact that it uses internal APIs such as `sun.misc.Unsafe`
+that are not well specified and might behave differently or be absent at all.
 
-If you've managed to successfully use the library on other JVM and/or hardware configurations
-let us now so that we can mention it here.
+If you've managed to successfully use the library on other environments let us now.
 
 ## Off-heap classes
 
@@ -250,7 +248,7 @@ There are two common classes of memory safety:
 
 scala-offheap's typed offheap classes and bounds-checked arrays provide the first
 guarantee as long as you stay in typed world and don't use lower level parts of
-the api: `malloc`, `Memory`, `addr/fromAddr` etc.
+the api: `malloc`, `addr/fromAddr`, `Memory`, `asInstanceOf` etc.
 
 At the moment we do not guarantee temporal safety by default.
 
