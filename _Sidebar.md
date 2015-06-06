@@ -1,5 +1,5 @@
 
-1. Getting Started
+1. [Getting started]
     * Build setup
     * Example repl setup
     * Supported environments
