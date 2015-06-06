@@ -30,11 +30,12 @@ scala> import offheap._
 
 ### Supported environments
 
-At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel x86-x64
-hardware. The library hasn't been tested on other JVMs and hardware
-architectures and might not work properly due to the fact that it uses internal APIs
-such as `sun.misc.Unsafe` that are not well specified and might behave differently on
-those software/hardware configurations (or be absent at all.)
+At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel
+x86-x64 hardware and Linux, Mac and Windows operating systems. The library hasn't been
+tested on other sofware/hardware configurations and might not work properly due
+to the fact that it uses internal APIs such as `sun.misc.Unsafe` that are not well
+specified and might behave differently on those software/hardware configurations
+(or be absent at all.)
 
 If you've managed to successfully use the library on other JVM and/or hardware configurations
 let us now so that we can mention it here.
@@ -173,18 +174,115 @@ This is helpful if one wants to close region at GC-collected object finalization
 Not closing region is going to leak memory so it's generally recommended to use scoped
 syntax whenever possible.
 
-
 #### Memory-pool-based regions
 
+Main goal of memory-pool-based regions is to deliver consistently good allocation
+performance that doesn't depend on quality of underlying system allocator.
+
+This is achieved by allocating reasonably large chunks of memory (1M by default) and
+re-using that memory throughout the lifetime of memory pool. In this scheme regions
+borrow memory from memory pool in fixed-size pages (4k by default) and return them
+back once they are closed.
+
+In the end we get significantly improved performance over allocations from system
+allocator at expense of a few limitations:
+
+1. One can not allocate objects larger than a memory pool page.
+2. Memory pool allocated memory is not reclaimed back to underlying allocator until
+   pool is finalized.
+
+Pool-based region management is default implementation strategy that you when you
+instantiate `Region.Props` through default factory method. This method can also take
+an optional existing memory pool, if no pool is given a new one with default
+configuration is going to be created for you:
+
+```scala
+scala> val default = Region.Props()
+props: offheap.PoolRegion.Props = Props(offheap.Pool@3598c99)
+
+scala> val explicit = Region.Props(Pool())
+props: offheap.PoolRegion.Props = Props(offheap.Pool@136afba1)
+```
+
+Here `default` and `explicit` both instantiate a new memory pool with default
+configuration. Pools can also be given following (optional) arguments that let
+one tune pooling for their application needs:
+
+1. `alloc: Allocator` that is set to `malloc` by default.
+2. `pageSize: Size` that defaults to undelying OS virtual page size (which is
+    usually 4K.)
+3. `chunkSize: Size` that defaults to the size of 256 virtual pages (which is
+    usually 1M.)
+
 #### Direct regions
+
+Direct regions rely on underlying system allocator to perform all of the memory
+management for them. Whenever an allocation is performed, it's redirected to
+system allocator, recorded and reclaimed back once region is closed.
+
+This scheme lacks limitations present in memory-pooled regions but you get significantly
+slower performance (see [performance](#performance)) in situations when lots of small
+allocations are to be performed.
+
+To instantiate a direct region one can use `direct` method on `Region.Props`:
+
+```
+scala> val default = Region.Props.direct()
+default: offheap.DirectRegion.Props = Props(offheap.malloc$@2316c097)
+
+scala> val explicit = Region.Props.direct(malloc)
+explicit: offheap.DirectRegion.Props = Props(offheap.malloc$@2316c097)
+```
+
+It's also possible to specify desirable underlying allocator (that defaults to
+`malloc`.)
 
 ## Safety
 
 ### Memory safety
 
+There are two common classes of memory safety:
+
+1. **Spatial memory safety** that guarantees that one can not get out of bounds of
+   the claimed memory blocks.
+2. **Temporal memory safety** that ensures that it's impossible to dereference memory
+   that has already been freed.
+
+scala-offheap's typed offheap classes and bounds-checked arrays provide the first
+guarantee as long as you stay in typed world and don't use lower level parts of
+the api: `malloc`, `Memory`, `addr/fromAddr` etc.
+
+At the moment we do not guarantee temporal safety by default.
+
+It's possible to enable checked memory mode that provides temporal safety for region
+allocations at expense of 1.6-2x slowdown of memory accesses and 65k limit on
+the number of open regions at any given time.
+Under this mode dereferencing of pointers to regions that has already been closed
+throws `InaccessibleMemoryException`.
+
+One can enable memory checked mode by passing `-Doffheap.checked.memory` to the JVM
+that runs your scala-offheap application. The setting is global and applies to all
+memory accesses in the application. This mode is only intended for
+development and debugging and is not recommended for production use.
+
 ### Null safety
 
+scala-offheap does provide basic dynamic checks that ensure that null pointers
+are never dereferenced. When they are a standard `NullPointerException` is
+thrown instead.
+
+It's possible to disable this checks by passing `-Doffheap.unchecked.null` flag to
+the JVM that runs your application for minor (often insignificant) performance gain.
+The setting is global.
+
 ### Thread safety
+
+All of the standard allocators in scala-offheap are thread-safe and can be safely
+shared between multiple running threads.
+
+Allocated objects on the other hand do not provide any guarantees in situations
+when they are mutated from multiple threads. Therefore it's highly recommended to
+never share mutable off-heap allocations between multiple threads.
 
 ## Performance
 
