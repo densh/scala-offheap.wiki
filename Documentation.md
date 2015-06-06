@@ -182,6 +182,8 @@ syntax whenever possible.
 
 ### Memory safety
 
+### Null safety
+
 ### Thread safety
 
 ## Performance
