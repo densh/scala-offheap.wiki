@@ -12,6 +12,6 @@ be affected by the change.
 **Q**: Macro annotations are an experimental feature, what will happen if they are not merged into
 mainline Scala and become unsupported?
 
-**A**: We would re-implement the same functionality (namely `@data` and `@enum` annotaions) using
-lower-level compiler plugin infrastructure. Considering that macros share reflection APIs with the
-compiler we would be able to reuse most of the code.
+**A**: In that case will re-implement the same functionality (namely `@data` and `@enum` annotaions)
+using lower-level compiler plugin infrastructure. Considering that macros share reflection APIs with
+the compiler we'll be able to reuse most of the code.
