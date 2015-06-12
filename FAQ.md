@@ -14,4 +14,4 @@ mainline Scala and become unsupported?
 
 **A**: In that case we'll re-implement the same functionality (namely `@data` and `@enum` annotaions)
 using lower-level compiler plugin infrastructure. Considering that macros share reflection APIs with
-the compiler most of the code will likely be re-useable.
+the compiler most of the code will likely be re-used.
