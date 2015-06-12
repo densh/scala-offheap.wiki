@@ -1,9 +1,9 @@
 Our main priority for future released of scala-offheap is to provide stronger
 static guarantees in the following areas:
 
-1. Annotate all of the unsafe parts of the api and make them useable only special
+1. Annotate all of the unsafe parts of the api and make them useable only in special
    explicitly delimited unsafe blocks. Undefined behaviour situations should only
-   be possible inside those unsafe blocks.
+   be possible inside those blocks.
 
 1. Provide region checker that statically ensures that there is no
    use-after-free situations in your code. This will effectively provide temporal
