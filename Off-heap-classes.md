@@ -130,8 +130,8 @@ we've seen before with the same semantics as in data classes:
 
 And corresponding companion members:
 
-1. `empty`. Canonical null reference of data class type.
-1. `fromAddr`. Reinterpret given physical address as an instance of given class.
+1. `empty`.
+1. `fromAddr`.
 1. An implicit coercion from child class types to parent class types that corresponds
    to regular upcasting semantics.
 
