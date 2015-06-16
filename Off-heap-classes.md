@@ -126,7 +126,7 @@ methods that are applicable to data classes.
 1. `as`.
 1. `is`.
 1. `addr`.
-1. `toString`. Implementation dispatches to the underlying data class it refers to.
+1. `toString`.
 1. `equals` and `hashCode`.
 
 **Data layout.**
