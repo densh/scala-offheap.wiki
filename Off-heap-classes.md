@@ -125,3 +125,9 @@ In-memory they are represented as a tagged union of the nested off-heap classes.
 
 **Limitations.**
 
+* Enum classes may only contain methods in their body
+* Enum classes may only inherit from universal traits.
+* Enum classes may not have any constructors
+* Enum classes may not define their own implementations of pre-generated methods.
+* Enum classes may not have type parameters.
+* Enum classes may not have early initializers.
