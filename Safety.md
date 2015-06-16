@@ -42,5 +42,3 @@ shared between multiple running threads.
 Allocated objects on the other hand do not provide any guarantees in situations
 when they are mutated from multiple threads. Therefore it's highly recommended to
 never share mutable off-heap allocations between multiple threads.
-
-
