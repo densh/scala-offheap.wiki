@@ -48,7 +48,7 @@ One also gets following methods generated into companion of the class:
 
 1. `apply`. Takes values for all fields and an implicit allocator.
 1. `unapply`. Adds support for destructuring of off-heap classes.
-1. `empty`. Canonical null reference of given type.
+1. `empty`. Canonical null reference of data class type.
 1. `fromAddr`. Reinterpret given physical address as an instance of given class.
 
 Data classes may contain following members in their body:
