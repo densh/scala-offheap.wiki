@@ -102,9 +102,26 @@ and macros:
 * Data classes may not have more than one constructor argument list.
 * Data classes may not have implicit arguments.
 * Data classes may not have secondary constructors.
-* Data classes may not have fields that refer to on-heap classes. Ie all fields should either be statically typed as primitives or @data classes.
+* Data classes may not have fields that refer to on-heap classes.
+  (i.e. all fields should either be of primitive or off-heap object types.)
 
 ### @enum classes
 
-WIP
+Enum classes are an off-heap equivalent of sealed abstract class hierarchy. For example:
+
+```scala
+@enum class Figure
+object Figure {
+  @data class Segment(from: Point, to: Point)
+  @data class Circle(center: Point, radius: Float)
+}
+```
+
+In-memory they are represented as a tagged union of the nested off-heap classes.
+
+**Automatically generated members.**
+
+**Data layout.**
+
+**Limitations.**
 
