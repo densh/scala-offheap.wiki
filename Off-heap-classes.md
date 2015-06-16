@@ -31,7 +31,7 @@ Data classes are a close equivalent of on-heap case classes. For example:
 Defines a data class with two immutable publicly accessible fields `x` and `y`.
 
 **Automatically generated members.** Apart from field accessors such
-classes get following automatically generated methods
+classes get following automatically generated methods:
 
 1. `isEmpty`, `nonEmpty`. `isEmpty` returns true whenever current point value is
    a null reference.
@@ -45,7 +45,7 @@ classes get following automatically generated methods
 1. `is`. An equivalent of `isInstanceOf` within off-heap hierarchy.
 1. `addr`. Underlying physical address that corresponds to this instance.
 1. `toString`. With sane automatic implementation.
-1. `equals`
+1. `equals` and `hashCode` that are based on the underlying physical address.
 
 One also gets following methods generated into companion of the class:
 
@@ -119,13 +119,21 @@ object Figure {
 
 In-memory they are represented as a tagged union of the nested off-heap classes.
 
-**Automatically generated members.**
+**Automatically generated members.** Enum classes generate a subset of data the same
+methods that are applicable to data classes.
+
+1. `isEmpty`, `nonEmpty`.
+1. `as`.
+1. `is`.
+1. `addr`.
+1. `toString`. Implementation dispatches to the underlying data class it refers to.
+1. `equals` and `hashCode`.
 
 **Data layout.**
 
 **Limitations.**
 
-* Enum classes may only contain methods in their body
+* Enum classes may only contain methods in their body.
 * Enum classes may only inherit from universal traits.
 * Enum classes may not have any constructors
 * Enum classes may not define their own implementations of pre-generated methods.
