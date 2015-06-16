@@ -119,8 +119,8 @@ object Figure {
 
 In-memory they are represented as a tagged union of the nested off-heap classes.
 
-**Automatically generated members.** Enum classes generate a subset of data the same
-methods that are applicable to data classes.
+**Automatically generated members.** Enum classes generate a subset of the methods
+we've seen before being generated for data classes:
 
 1. `isEmpty`, `nonEmpty`.
 1. `as`.
