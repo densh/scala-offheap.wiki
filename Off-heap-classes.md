@@ -102,6 +102,7 @@ and macros:
 * Data classes may not have more than one constructor argument list.
 * Data classes may not have implicit arguments.
 * Data classes may not have secondary constructors.
+* Data classes may not have fields that refer to on-heap allocations.
 
 ### @enum classes
 
