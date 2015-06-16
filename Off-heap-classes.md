@@ -117,7 +117,6 @@ object Figure {
 }
 ```
 
-In-memory they are represented as a tagged union of the nested off-heap classes.
 
 **Automatically generated members.** Enum classes generates a subset of methods
 we've seen before with the same semantics as in data classes:
@@ -129,7 +128,18 @@ we've seen before with the same semantics as in data classes:
 1. `toString`.
 1. `equals` and `hashCode`.
 
-**Data layout.**
+And corresponding companion members:
+
+1. `empty`. Canonical null reference of data class type.
+1. `fromAddr`. Reinterpret given physical address as an instance of given class.
+1. An implicit coercion from child class types to parent class types that corresponds
+   to regular upcasting semantics.
+
+**Data layout.**  In-memory enum classes are represented as a tagged unions of
+the nested off-heap classes. Layout-wise this is equivalent to prepending of the hidden
+tag field (of the smallest numeric type appropriate to cover all nested classes)
+to each and every children data class. This field is used to implement pattern matching
+and safe casting.
 
 **Limitations.**
 
