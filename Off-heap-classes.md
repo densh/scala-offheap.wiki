@@ -28,8 +28,10 @@ Data classes are a close equivalent of on-heap case classes. For example:
 @data class Point(x: Int, y: Int)
 ```
 
-Defines a data class with two immutable publicly accessible fields `x` and `y`. Apart
-from field accessors such classes get following automatically generated methods
+Defines a data class with two immutable publicly accessible fields `x` and `y`.
+
+**Automatically generated members.** Apart from field accessors such
+classes get following automatically generated methods
 
 1. `isEmpty`, `nonEmpty`. `isEmpty` returns true whenever current point value is
    a null reference.
@@ -43,6 +45,7 @@ from field accessors such classes get following automatically generated methods
 1. `is`. An equivalent of `isInstanceOf` within off-heap hierarchy.
 1. `addr`. Underlying physical address that corresponds to this instance.
 1. `toString`. With sane automatic implementation.
+1. `equals`
 
 One also gets following methods generated into companion of the class:
 
@@ -51,12 +54,54 @@ One also gets following methods generated into companion of the class:
 1. `empty`. Canonical null reference of data class type.
 1. `fromAddr`. Reinterpret given physical address as an instance of given class.
 
-Data classes may contain following members in their body:
+**Data layout.** Fields of data class are laid out in memory in the same order
+as they were declared. Appropriate padding is inserted between the fields so that
+each field is aligned according to the size of its type. For example:
 
-1. Methods.
-1. Type aliases.
-1. Extra field definitions.
-1. Initialization statements.
+```scala
+cala> @data class XYZ(x: Byte, y: Char, z: Long)
+defined class XYZ
+defined object XYZ
+```
+
+Is going to take 16 bytes, not 9. 1-byte padding is going to be inserted after `x` and
+4-byte padding is going to be inserted after `y`. Reordering the fields can sometimes
+reduce the size of the data structure.
+
+One can inspect layout of the data class using `sizeOfEmbed` and `offsetOf` helper
+functions:
+
+```scala
+scala> sizeOfEmbed[XYZ]
+res1: offheap.Size = 16
+
+scala> offsetOf[XYZ]("x")
+res2: offheap.Size = 0
+
+scala> offsetOf[XYZ]("y")
+res3: offheap.Size = 2
+
+scala> offsetOf[XYZ]("z")
+res4: offheap.Size = 8
+```
+
+**Limitations.** Even though data classes share declaration syntax with regular classes
+they have a few limitations that are often caused by limitations of values classes
+and macros:
+
+* Data classes may only contain following statements in their body:
+  1. Methods.
+  1. Extra field declarations with explicitly annotated types.
+  1. Type aliases.
+  1. Initialization statements.
+* Data classes may only inherit from universal traits.
+* Data classes may not define their own implementations of pre-generated methods.
+* Data classes may not have type parameters.
+* Data classes may not have early initializers.
+* Data classes may not have more than 64 constructor arguments.
+* Data classes may not have more than one constructor argument list.
+* Data classes may not have implicit arguments.
+* Data classes may not have secondary constructors.
 
 ### @enum classes
 
