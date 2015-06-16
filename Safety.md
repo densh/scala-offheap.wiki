@@ -18,7 +18,7 @@ It's possible to enable checked memory mode that provides temporal safety for re
 allocations at expense of 1.6-2x slowdown of memory accesses and 65k limit on
 the number of open regions at any given time.
 Under this mode dereferencing of pointers to regions that has already been closed
-throws `InaccessibleMemoryException`.
+throws `offheap.InaccessibleMemoryException`.
 
 One can enable memory checked mode by passing `-Doffheap.checked.memory` to the JVM
 that runs your scala-offheap application. The setting is global and applies to all
