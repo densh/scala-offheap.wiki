@@ -139,7 +139,7 @@ And corresponding companion members:
 the nested off-heap classes. Layout-wise this is equivalent to prepending of the hidden
 tag field (of the smallest numeric type appropriate to cover all nested classes)
 to each and every children data class. This field is used to implement pattern matching
-and safe casting.
+and `is` and `as` helpers.
 
 **Limitations.**
 
