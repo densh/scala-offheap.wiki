@@ -1,8 +1,4 @@
 
-### Reference arrays
-
-WIP
+### Arrays
 
 ### Embed arrays
-
-WIP
