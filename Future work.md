@@ -1,5 +1,5 @@
-Our main priority for future released of scala-offheap is to provide stronger
-static guarantees in the following areas:
+Our main long-term priority for stable `1.0` release of scala-offheap is to provide
+stronger static guarantees in the following areas:
 
 1. Annotate all of the unsafe parts of the api and make them useable only in special
    explicitly delimited unsafe blocks. Undefined behaviour situations should only
