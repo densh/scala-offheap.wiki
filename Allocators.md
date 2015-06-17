@@ -108,7 +108,7 @@ performance that doesn't depend on quality of underlying system allocator.
 
 This is achieved by allocating reasonably large chunks of memory (1M by default) and
 re-using that memory throughout the lifetime of memory pool. In this scheme regions
-borrow memory from memory pool in fixed-size pages (4k by default) and return them
+borrow memory from memory pool in fixed-size pages (4K by default) and return them
 back once they are closed.
 
 In the end we get significantly improved performance over allocations from system

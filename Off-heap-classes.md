@@ -87,12 +87,12 @@ res4: offheap.Size = 8
 
 **Limitations.** Even though data classes share declaration syntax with regular classes
 they have a few limitations that are often caused by limitations of values classes
-and macros:
+and macros that are used to implement them:
 
 * Data classes may only contain following statements in their body:
-  1. Methods.
+  1. Non-abstract methods.
+  1. Non-abstract type aliases.
   1. Extra field declarations with explicitly annotated types.
-  1. Type aliases.
   1. Initialization statements.
 * Data classes may only inherit from universal traits.
 * Data classes may not define their own implementations of pre-generated methods.
@@ -112,11 +112,42 @@ Enum classes are an off-heap equivalent of sealed abstract class hierarchy. For 
 ```scala
 @enum class Figure
 object Figure {
+  @data class Point(x: Float, y: Float)
   @data class Segment(from: Point, to: Point)
   @data class Circle(center: Point, radius: Float)
 }
 ```
 
+It's also possible to nest enums.
+
+```scala
+@enum class Figure
+object Figure {
+  @enum class _2D
+  object _2D {
+    @data class Point(x: Float, y: Float)
+    ...
+  }
+  @enum class _3D
+  object _3D {
+    @data class Point(x: Float, y: Float, z: Float)
+    ...
+  }
+}
+```
+
+
+Whenever inner enum doesn't define any methods it's possible to use shorthand syntax
+that annotates nested object as `@enum` without a need to explicitly define accompaniying
+class (it will be generated automatically):
+
+```scala
+@enum class Figure
+object Figure {
+  @enum object _2D { ... }
+  @enum object _3D { ... }
+}
+```
 
 **Automatically generated members.** Enum classes generates a subset of methods
 we've seen before with the same semantics as in data classes:
@@ -132,18 +163,20 @@ And corresponding companion members:
 
 1. `empty`.
 1. `fromAddr`.
-1. An implicit coercion from child class types to parent class types that corresponds
-   to regular upcasting semantics.
+1. An implicit conversion from child class types to parent class types that corresponds
+   to upcasting semantics for regular classes.
 
 **Data layout.**  In-memory enum classes are represented as a tagged unions of
 the nested off-heap classes. Layout-wise this is equivalent to prepending of the hidden
 tag field (of the smallest numeric type appropriate to cover all nested classes)
 to each and every children data class. This field is used to implement pattern matching
-and `is` and `as` helpers.
+and `is` and `as` helpers. In situations when enum classes are nested one into the other,
+the hidden tag field is introduced only once per top-level enum class. Nested enum classes
+share the same field.
 
 **Limitations.**
 
-* Enum classes may only contain methods in their body.
+* Enum classes may only contain non-abstract methods in their body.
 * Enum classes may only inherit from universal traits.
 * Enum classes may not have any constructors
 * Enum classes may not define their own implementations of pre-generated methods.
