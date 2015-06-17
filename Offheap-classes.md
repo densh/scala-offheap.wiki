@@ -141,7 +141,9 @@ One also gets following methods generated into companion of the class:
 
 1. `apply`. Takes values for all fields and an implicit allocator.
 1. `unapply`. Adds support for destructuring of off-heap classes.
-1. `empty`. Canonical null reference of data class type.
+1. `empty`. Canonical null reference of data class type. Off-heap classes can not be
+    assigned actual `null` literal due to the fact that they are represented as value
+    classes.
 1. `fromAddr`. Reinterpret given physical address as an instance of given class.
 
 **Limitations.** Even though data classes share declaration syntax with regular classes
