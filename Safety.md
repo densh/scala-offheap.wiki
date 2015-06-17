@@ -10,7 +10,8 @@ There are two common classes of memory safety:
 
 scala-offheap's typed off-heap classes and bounds-checked arrays provide the first
 guarantee as long as you stay in typed world and don't use lower level parts of
-the api: `malloc`, `addr/fromAddr`, `Memory`, `asInstanceOf` etc.
+the api: `malloc`, `addr/fromAddr`, `Memory`, `asInstanceOf` etc. It's possible to
+disable bounds checks using `-Doffheap.unchecked.bounds` runtime flag.
 
 At the moment we do not guarantee temporal safety by default.
 
