@@ -85,30 +85,6 @@ plan to add support for
 Embed annotation only takes effect when it's used on fields of the data class and does
 nothing if put into any other location (e.g. on local val definition.)
 
-**Automatically generated members.** Apart from field accessors such
-classes get following automatically generated methods:
-
-1. `isEmpty`, `nonEmpty`. `isEmpty` returns true whenever current point value is
-   a null reference.
-1. `get`, `_1`, ..., `_N`. These are necessary for name-based pattern
-   matching support that lets us avoid intermediate on-heap allocations like
-   tuples and options.
-1. `copy`. Similarly to `copy` on case classes it lets one create a new instance of
-   a class by overriding values of some fields. Also takes an implicit allocator that
-   is going to be used to allocate new instance.
-1. `as`. An equivalent of `asInstanceOf` within off-heap hierarchy.
-1. `is`. An equivalent of `isInstanceOf` within off-heap hierarchy.
-1. `addr`. Underlying physical address that corresponds to this instance.
-1. `toString`. With sane automatic implementation.
-1. `equals` and `hashCode` that are based on the underlying physical address.
-
-One also gets following methods generated into companion of the class:
-
-1. `apply`. Takes values for all fields and an implicit allocator.
-1. `unapply`. Adds support for destructuring of off-heap classes.
-1. `empty`. Canonical null reference of data class type.
-1. `fromAddr`. Reinterpret given physical address as an instance of given class.
-
 **Data layout.** Fields of data class are laid out in memory in the same order
 as they were declared. Appropriate padding is inserted between the fields so that
 each field is aligned according to the size of its type. For example:
@@ -143,6 +119,30 @@ res4: offheap.Size = 8
 Embedded fields of type `T` are treated as a large primitive value with a `sizeOfEmbed[T]`
 size and aligned to the size of their largest field that one can look up using
 `alignemtOfEmbed[T]` utility function.
+
+**Automatically generated members.** Apart from field accessors such
+classes get following automatically generated methods:
+
+1. `isEmpty`, `nonEmpty`. `isEmpty` returns true whenever current point value is
+   a null reference.
+1. `get`, `_1`, ..., `_N`. These are necessary for name-based pattern
+   matching support that lets us avoid intermediate on-heap allocations like
+   tuples and options.
+1. `copy`. Similarly to `copy` on case classes it lets one create a new instance of
+   a class by overriding values of some fields. Also takes an implicit allocator that
+   is going to be used to allocate new instance.
+1. `as`. An equivalent of `asInstanceOf` within off-heap hierarchy.
+1. `is`. An equivalent of `isInstanceOf` within off-heap hierarchy.
+1. `addr`. Underlying physical address that corresponds to this instance.
+1. `toString`. With sane automatic implementation.
+1. `equals` and `hashCode` that are based on the underlying physical address.
+
+One also gets following methods generated into companion of the class:
+
+1. `apply`. Takes values for all fields and an implicit allocator.
+1. `unapply`. Adds support for destructuring of off-heap classes.
+1. `empty`. Canonical null reference of data class type.
+1. `fromAddr`. Reinterpret given physical address as an instance of given class.
 
 **Limitations.** Even though data classes share declaration syntax with regular classes
 they have a few limitations that are often caused by limitations of values classes
