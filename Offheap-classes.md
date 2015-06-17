@@ -30,6 +30,64 @@ Data classes are a close equivalent of on-heap case classes. For example:
 
 Defines a data class with two immutable publicly accessible fields `x` and `y`.
 
+Data classes are usually passed by reference just regular normal classes. For example if
+we define another data class that contains two fields of `Point` type:
+
+```scala
+@data class Segment(start: Point, end: Point)
+```
+
+We would store two references to two points allocated somewhere.
+
+It's possible to change standard by-reference semantics into by-value one
+using `@embed` annotion:
+
+```scala
+@data class Segment2(@embed start: Point, @embed end: Point)
+```
+
+Here `start` and `end` are not references to `Point` but rather actual values within
+`Segment2` allocation. Whenever an embedded field is accessed an inner pointer for given
+field is computed and returned as a value of given type without any extra dereferencing
+overhead.
+
+Whenever and off-heap class with embed fields is instantiated using canonical constructors
+the construction of embedded fields happens right within outer classes memory. For example
+in the following snippet:
+
+```scala
+scala> Segment2(Point(10, 20), Point(30, 40))
+res0: Segment2 = Segment2(Point(10, 20), Point(30, 40))
+```
+
+Values of `x` and `y` for `start` and `end` points are written directly into memory
+allocated for the segment. If we were to split this code apart and allocate points
+outside of the `Segment2` constructor:
+
+```scala
+scala> val start = Point(10, 20)
+start: Point = Point(10, 20)
+
+scala> val end = Point(30, 40)
+end: Point = Point(30, 40)
+
+scala> Segment2(start, end)
+res1: Segment2 = Segment2(Point(10, 20), Point(30, 40))
+```
+
+The end result would be the same but the point values would first be allocated separately
+using current allocator in scope and then copied over to segment memory. Needless to say
+this is going to be less efficient and will allocate more memory that has to be taken care
+off in one way or the other.
+
+At the moment one can only embed other off-heap classes. Primitives have embed-like
+semantics by default. Arrays can not be embedded due to their variable size nature. We
+plan to add support for
+[embeddable fixed-size arrays](https://github.com/densh/scala-offheap/issues/47) in the future.
+
+Embed annotation only takes effect when it's used on fields of the data class and does
+nothing if put into any other location (e.g. on local val definition.)
+
 **Automatically generated members.** Apart from field accessors such
 classes get following automatically generated methods:
 
