@@ -143,9 +143,9 @@ scala> offsetOf[XYZ]("z")
 res4: offheap.Size = 8
 ```
 
-Embedded fields are treated as a large primitive value with a `sizeOfEmbed[T]` size and
-aligned to the size of their largest field that one can look up using `alignemtOfEmbed[T]`
-utility function.
+Embedded fields of type `T` are treated as a large primitive value with a `sizeOfEmbed[T]`
+size and aligned to the size of their largest field that one can look up using
+`alignemtOfEmbed[T]` utility function.
 
 **Limitations.** Even though data classes share declaration syntax with regular classes
 they have a few limitations that are often caused by limitations of values classes
