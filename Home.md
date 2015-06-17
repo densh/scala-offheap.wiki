@@ -3,10 +3,10 @@
     * Build setup
     * Example repl setup
     * Supported environments
-1. [[Off-heap classes]]
+1. [[Offheap classes]]
     * @data classes
     * @enum classes
-1. [[Off-heap arrays]]
+1. [[Offheap arrays]]
     * Reference arrays
     * Embed arrays
 1. [[Allocators]]
