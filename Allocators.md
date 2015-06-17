@@ -74,7 +74,7 @@ Unlike unmanaged allocators regions do not require one to micro-manage allocatio
 allocation-by-allocation basis. Moreover standard scoped syntax ensures that resources
 are going to be eventually cleaned up. Apart from minimized syntactical and mental
 overhead regions can also significantly improve allocation performance over regular
-unmanaged allocators (see [performance section](#performance) for details.)
+unmanaged allocators.
 
 General concept of region does is not tied to the specific memory management strategy.
 `Region.Props` provide configuration necessary to instantiate specific implementation.
@@ -148,8 +148,7 @@ management for them. Whenever an allocation is performed, it's redirected to
 system allocator, recorded and reclaimed back once region is closed.
 
 This scheme lacks limitations present in memory-pooled regions but you get significantly
-slower performance (see [performance](#performance)) in situations when lots of small
-allocations are to be performed.
+worse performance in situations when lots of small allocations are to be performed.
 
 To instantiate a direct region one needs to provide props that are instantiated through
 `direct` method on `Region.Props`:

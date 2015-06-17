@@ -16,6 +16,5 @@
     * Memory safety
     * Null safety
     * Thread Safety
-1. [[Performance]]
 1. [[Future work]]
 1. [[FAQ]]
