@@ -4,8 +4,8 @@
     * Example repl setup
     * Supported environments
 1. [[Offheap classes]]
-    * @data classes
-    * @enum classes
+    * `@data` classes
+    * `@enum` classes
 1. [[Offheap arrays]]
     * `Array[T]`
     * `EmbedArray[T]`
