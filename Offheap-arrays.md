@@ -1,4 +1,4 @@
 
-### Arrays
+### Array[T]
 
-### Embed arrays
+### EmbedArray[T]

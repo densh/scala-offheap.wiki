@@ -7,8 +7,8 @@
     * @data classes
     * @enum classes
 1. [[Offheap arrays]]
-    * Reference arrays
-    * Embed arrays
+    * `Array[T]`
+    * `EmbedArray[T]`
 1. [[Allocators]]
     * Unmanaged allocators
     * Region allocators
