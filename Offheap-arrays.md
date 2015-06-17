@@ -44,7 +44,8 @@ stored as `Addr` references.
 ### EmbedArray[T]
 
 An alternative implementation of arrays that includes off-heap classes as values rather
-than as references. Direct equivalent of dynamically sized array of structs in C.
+than as references to reduce dereferencing overhead and improve data locality.
+Direct equivalent of dynamically sized array of structs in C.
 
 **Methods.** Same as for regular arrays.
 
