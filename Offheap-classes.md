@@ -28,19 +28,16 @@ Data classes are a close equivalent of on-heap case classes. For example:
 @data class Point(x: Int, y: Int)
 ```
 
-Defines a data class with two immutable publicly accessible fields `x` and `y`.
-
-Data classes are usually passed by reference just regular normal classes. For example if
+Defines a data class with two immutable publicly accessible fields `x` and `y`. Data
+classes are usually passed by reference just regular normal classes. For example if
 we define another data class that contains two fields of `Point` type:
 
 ```scala
 @data class Segment(start: Point, end: Point)
 ```
 
-We would store two references to two points allocated somewhere.
-
-It's possible to change standard by-reference semantics into by-value one
-using `@embed` annotion:
+We would store two references to two points allocated somewhere. It's possible to
+change standard by-reference semantics into by-value one using `@embed` annotion:
 
 ```scala
 @data class Segment2(@embed start: Point, @embed end: Point)
