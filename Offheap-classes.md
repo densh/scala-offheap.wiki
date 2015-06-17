@@ -209,7 +209,7 @@ object Figure {
 ```
 
 **Data layout.** Enum classes are represented as a tagged unions of the nested off-heap
-classes. Layout-wise this has an implact of one extra hidden tag field (of the smallest
+classes. Layout-wise this has an effect of having one extra hidden tag field (of the smallest
 numeric type appropriate to enumerate all nested classes) to each and every children
 data class.
 
