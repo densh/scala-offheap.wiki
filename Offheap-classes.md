@@ -208,13 +208,12 @@ object Figure {
 }
 ```
 
-**Data layout.**  In-memory enum classes are represented as a tagged unions of
-the nested off-heap classes. Layout-wise this is equivalent to prepending of the hidden
-tag field (of the smallest numeric type appropriate to cover all nested classes)
-to each and every children data class. This field is used to implement pattern matching
-and `is` and `as` helpers. In situations when enum classes are nested one into the other,
-the hidden tag field is introduced only once per top-level enum class. Nested enum classes
-share the same field.
+**Data layout.** Enum classes are represented as a tagged unions of the nested off-heap
+classes. Layout-wise this is equivalent to one extra hidden tag field (of the smallest
+numeric type appropriate to cover all nested classes) to each and every children data class.
+This field is used to implement pattern matching and `is` and `as` helpers. In situations
+when enum classes are nested one into the other, the hidden tag field is introduced only
+once per top-level enum class. Nested enum classes share the same field.
 
 **Automatically generated members.** Enum classes generates a subset of methods
 we've seen before with the same semantics as in data classes:
