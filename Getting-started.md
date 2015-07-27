@@ -28,7 +28,7 @@ scala> import offheap._
 
 ### Supported environments
 
-At the moment scala-offheap supports Oracle and Open JDK 6, 7 and 8 running on Intel
+At the moment scala-offheap supports Oracle and Open JDK 7 and 8 running on Intel
 x86-64 hardware and recent Linux, Mac OS operating systems. The library
 hasn't been tested on other software/hardware configurations and might
 or might not work for them.
