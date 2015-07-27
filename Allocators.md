@@ -76,11 +76,9 @@ are going to be eventually cleaned up. Apart from minimized syntactical and ment
 overhead regions can also significantly improve allocation performance over regular
 unmanaged allocators.
 
-General concept of region does is not tied to the specific memory management strategy.
+General concept of region is not tied to the specific memory management strategy.
 `Region.Props` provide configuration necessary to instantiate specific implementation.
-At the moment we provide two memory management strategies:
-[memory-pool-based](#memory-pool-based-regions) and
-[direct](#direct-regions) regions.
+At the moment we provide a single implementation based on page memory pooling.
 
 Apart from scoped syntax one can also call `Region.open` and `close` manually to
 integrate them into situations with undetermined lifetimes:
@@ -140,28 +138,3 @@ one tune pooling for their application needs:
     usually 4K.)
 3. `chunkSize: Size` that defaults to the size of 256 virtual pages (which is
     usually 1M.)
-
-#### Direct regions
-
-Direct regions rely on underlying system allocator to perform all of the memory
-management for them. Whenever an allocation is performed, it's redirected to
-system allocator, recorded and reclaimed back once region is closed.
-
-This scheme lacks limitations present in memory-pooled regions but you get significantly
-worse performance in situations when lots of small allocations are to be performed.
-
-To instantiate a direct region one needs to provide props that are instantiated through
-`direct` method on `Region.Props`:
-
-```
-scala> val default = Region.Props.direct()
-default: offheap.DirectRegion.Props = Props(offheap.malloc$@2316c097)
-
-scala> val explicit = Region.Props.direct(malloc)
-explicit: offheap.DirectRegion.Props = Props(offheap.malloc$@2316c097)
-```
-
-It's also possible to specify desirable underlying allocator (that defaults to
-`malloc`.)
-
-
