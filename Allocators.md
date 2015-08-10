@@ -53,7 +53,7 @@ been largely inspired by previous work done in
 For example:
 
 ```scala
-scala> implicit val props = Region.Props()
+scala> implicit val props = Region.Props(Pool())
 props: offheap.PoolRegion.Props = Props(offheap.Pool@5773b847)
 
 scala> Region { implicit r =>
@@ -84,7 +84,7 @@ Apart from scoped syntax one can also call `Region.open` and `close` manually to
 integrate them into situations with undetermined lifetimes:
 
 ```scala
-scala> implicit val props = Region.Props()
+scala> implicit val props = Region.Props(Pool())
 props: offheap.PoolRegion.Props = Props(offheap.Pool@7f71be69)
 
 scala> implicit val r = Region.open
