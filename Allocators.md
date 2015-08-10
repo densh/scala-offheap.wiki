@@ -116,15 +116,11 @@ allocator at expense of a few limitations:
 2. Memory pool allocated memory is not reclaimed back to underlying allocator until
    pool is finalized.
 
-Pool-based region management is default implementation strategy that you when you
-instantiate `Region.Props` through default factory method. This method can also take
-an optional existing memory pool, if no pool is given a new one with default
-configuration is going to be created for you:
+Pool-based region management is default implementation strategy that you use when you
+instantiate `Region.Props` through default factory method that takes a memory pool
+instance as a parameter:
 
 ```scala
-scala> val default = Region.Props()
-props: offheap.PoolRegion.Props = Props(offheap.Pool@3598c99)
-
 scala> val explicit = Region.Props(Pool())
 props: offheap.PoolRegion.Props = Props(offheap.Pool@136afba1)
 ```
