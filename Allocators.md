@@ -113,8 +113,8 @@ In the end we get significantly improved performance over allocations from syste
 allocator at expense of a few limitations:
 
 1. One can not allocate objects larger than a memory pool page.
-2. Memory pool allocated memory is not reclaimed back to underlying allocator until
-   pool is finalized.
+2. Memory allocated by the pool is not reclaimed back to underlying allocator until
+   its finalizer is called.
 
 Pool-based region management is default implementation strategy that you use when you
 instantiate `Region.Props` through default factory method that takes a memory pool
